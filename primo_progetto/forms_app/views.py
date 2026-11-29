@@ -20,7 +20,14 @@ def contatti(request):
             print("COGNOME: ", form.cleaned_data["cognome"])
             print("EMAIL: ", form.cleaned_data["email"])
             print("CONTENUTO: ", form.cleaned_data["contenuto"])
-
+            #Salviamo i dati nel database
+            print("Salvo il contatto nel database")
+            nuovo_contatto = form.save()
+            print("new_post: ", nuovo_contatto)
+            print(nuovo_contatto.nome)
+            print(nuovo_contatto.cognome)
+            print(nuovo_contatto.email)
+            print(nuovo_contatto.contenuto)
             #Ringrazio l'utente per averci contattato - volendo possiamo effettuare un redirect ad una pagina specifica
             return HttpResponse("<h1>Grazie per averci contattato!</h1>")
     #Se la richiesta HTTP usa il metodo GET o qualsiasi altro metodo allora creo il form di default vuoto
