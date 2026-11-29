@@ -21,4 +21,4 @@ def if_else_elif(request):
 
 def es_for(request):
     dic = { 'list1': [1, datetime.date(2019,7,16), 'Do not give up!'], 'list2': [1, datetime.date(2019,7,16), 'Do not give up!'], 'my_dict' : {'chiave1': 'Valore 1', 'chiave2': 'Valore 2'}}
-    return render(request, "es_for.html", dic)
+    return render(request, "seconda_app/es_for.html", dic)
