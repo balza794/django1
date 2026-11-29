@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'prima_app',
     'seconda_app',
     'news',
-    'prova_pratica_1'
+    'prova_pratica_1',
+    'forms_app'
 ]
 
 MIDDLEWARE = [
@@ -62,7 +63,8 @@ TEMPLATES = [
                  os.path.join(BASE_DIR, 'templates/prima_app'), 
                  os.path.join(BASE_DIR, 'templates/seconda_app'), 
                  os.path.join(BASE_DIR, 'templates/prova_pratica_1'),
-                 os.path.join(BASE_DIR, 'templates/news') 
+                 os.path.join(BASE_DIR, 'templates/news'),
+                 os.path.join(BASE_DIR, 'templates/forms_app')
                  ],
 
         'APP_DIRS': True,
