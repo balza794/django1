@@ -15,18 +15,23 @@
         <h1>Tutti gli articoli</h1>
     {% endif %}
 
-{% for articolo in articoli %}
-    <p><strong>Titolo: </strong>
-        {% comment %} metodo non ottimale per creare link {% endcomment %}
-        <a href="/news/articoli/{{ articolo.id }}">{{ articolo.titolo }}</a>
-    </p>
-    <p><strong>Contenuto: </strong>
-        {{ articolo.contenuto }}
-    </p>
-    <p><strong>Autore: </strong>
-        {% comment %} metodo  corretto per creare link {% endcomment %}
-        <a href={% url 'news:giornalista_detail' articolo.giornalista.id %}>{{ articolo.giornalista }}</a>
-    </p>
-    <hr>
-{% endfor %}
+    {% for articolo in articoli %}
+        <article>
+            <h2>
+                <a href="{% url 'news:articolo_detail' pk=articolo.pk %}">{{ articolo.titolo }}</a>
+            </h2>
+            <p>{{ articolo.contenuto }}</p>
+            <p>
+                <strong>Autore:</strong>
+                <a href="{% url 'news:giornalista_detail' pk=articolo.giornalista.pk %}">{{ articolo.giornalista }}</a>
+            </p>
+        </article>
+        <hr>
+    {% empty %}
+        {% if giornalista %}
+            <p>Questo giornalista non ha ancora pubblicato articoli.</p>
+        {% else %}
+            <p>Non ci sono ancora articoli.</p>
+        {% endif %}
+    {% endfor %}
 {% endblock content %}
